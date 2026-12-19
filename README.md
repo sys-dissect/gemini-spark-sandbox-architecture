@@ -1,5 +1,13 @@
 # Gemini Spark Systems Architecture: Empirical Sandbox Dissection
 
+> Part of the sys-dissect empirical sandbox series by Onkar Badve. Comparison matrix and sibling teardowns: [github.com/sys-dissect](https://github.com/sys-dissect). Siblings: [Meta Muse](https://github.com/sys-dissect/meta-muse-sandbox-architecture), [Gemini Notebook (NotebookLM)](https://github.com/sys-dissect/gemini-notebook-sandbox-architecture), [Google Jules](https://github.com/sys-dissect/google-jules-sandbox-architecture).
+
+| Runtime | Isolation | CPU / RAM | Kernel | Egress | Persistence | Measured |
+|---|---|---|---|---|---|---|
+| gVisor Sentry (config A); Cloud Hypervisor + Docker (config B) | syscall emulation, CapEff 0 (A) | 2 vCPU, 5 GiB (A) | Linux 4.19.0-gvisor ABI (A); 6.12 (B) | air-gap, zero routes (A) | 9P Gofer workspace (A); XFS (B) | 2026-10 / config B 2026-11-19 |
+
+
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Debian%2012%20%7C%20Linux%204.19--gvisor-informational.svg)](part1-the-cage/)
 [![Isolation](https://img.shields.io/badge/Isolation-gVisor%20Sentry%20%2B%20Plan%209-orange.svg)](part1-the-cage/)
@@ -255,3 +263,14 @@ All measurements were performed via non-invasive, in-situ systems diagnostics fr
 ## License & Attribution
 
 Published by [sys-dissect](https://github.com/sys-dissect). Released under the MIT License.
+
+## Cite this
+
+```bibtex
+@misc{badve2026gemini-spark,
+  author = {Badve, Onkar (sys-dissect)},
+  title  = {Gemini Spark sandbox architecture},
+  year   = {2026},
+  url    = {https://github.com/sys-dissect/gemini-spark-sandbox-architecture}
+}
+```
